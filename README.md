@@ -8,7 +8,7 @@ A working prototype for Canadian renovation contractors who lose warm leads afte
 
 - **Landing page** with a procedural Three.js house, orbit controls, quote hotspots, a pinned follow-up blueprint, an interactive product demo, a before/after project visualiser and pricing.
 - **Workspace** at `/#/app` with an overview ledger, customer records, quotation pipeline, follow-up list and four editable message templates.
-- **Local data** in `localStorage` under `recoverai.renovations.v1`. The demo starts with Oakline Renovations in Toronto. All values are in Canadian dollars. Reset it from the workspace sidebar.
+- **Local data** in `localStorage` under `recoverai.renovations.v2`. The demo starts with Oakline Renovations in Toronto. All values are in Canadian dollars. Reset it from the workspace sidebar.
 - **No backend, no AI API, no paid assets.** All geometry, textures and charts are generated in the browser.
 
 ## Stack

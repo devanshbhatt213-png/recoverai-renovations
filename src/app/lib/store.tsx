@@ -15,7 +15,7 @@ import type {
   QuoteStatus,
 } from './types'
 
-const STORAGE_KEY = 'recoverai.renovations.v1'
+const STORAGE_KEY = 'recoverai.renovations.v2'
 
 function loadData(): AppData {
   if (typeof window === 'undefined') return createSeedData()
