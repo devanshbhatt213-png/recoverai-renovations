@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import {
   ArrowUpRight,
+  Box,
   CalendarClock,
   ChevronRight,
   FileText,
@@ -135,6 +136,11 @@ export function Workspace() {
               </Link>
             )
           })}
+          <Link to="/designer" className="ws-nav-link ws-nav-designer">
+            <Box size={17} strokeWidth={1.8} />
+            <span>3D Designer</span>
+            <em>New</em>
+          </Link>
         </nav>
 
         <div className="ws-side-foot">

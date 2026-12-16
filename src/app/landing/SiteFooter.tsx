@@ -61,6 +61,10 @@ export function SiteFooter() {
             <button type="button" onClick={() => scrollToSection('visualiser')}>
               Project visualiser
             </button>
+            <Link to="/designer">
+              3D home designer
+              <ArrowUpRight size={13} />
+            </Link>
           </div>
           <div>
             <span>Workspace</span>

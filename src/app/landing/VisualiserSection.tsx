@@ -97,10 +97,16 @@ export function VisualiserSection() {
           </Reveal>
 
           <Reveal delay={0.18}>
-            <Link to="/app" className="text-link">
-              Build a quote like this
-              <ArrowUpRight size={15} />
-            </Link>
+            <div className="vis-actions">
+              <Link to="/designer" className="btn btn-primary">
+                Open the 3D home designer
+                <ArrowUpRight size={15} />
+              </Link>
+              <Link to="/app" className="text-link">
+                Build a quote like this
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
           </Reveal>
         </div>
 

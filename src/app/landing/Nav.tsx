@@ -61,6 +61,10 @@ export function Nav() {
                 {link.label}
               </button>
             ))}
+            <Link to="/designer" className="nav-link nav-link-new">
+              3D Designer
+              <span>New</span>
+            </Link>
           </nav>
 
           <div className="site-nav-actions">
@@ -109,9 +113,13 @@ export function Nav() {
                   <span className="mobile-menu-index">0{index + 1}</span>
                 </button>
               ))}
+              <Link to="/designer" className="mobile-menu-link" onClick={() => setOpen(false)}>
+                <span>3D Designer</span>
+                <span className="mobile-menu-index">04</span>
+              </Link>
               <Link to="/app" className="mobile-menu-link" onClick={() => setOpen(false)}>
                 <span>Log in</span>
-                <span className="mobile-menu-index">04</span>
+                <span className="mobile-menu-index">05</span>
               </Link>
             </nav>
             <Link to="/app" className="btn btn-primary btn-lg mobile-menu-cta" onClick={() => setOpen(false)}>
