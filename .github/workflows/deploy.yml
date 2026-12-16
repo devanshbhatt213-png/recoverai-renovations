@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -19,24 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Repair side extension title
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path('src/app/lib/seed.ts')
-          text = path.read_text()
-          text = text.replace('Side extension Side return extension & utility laundry', 'Side extension & laundry')
-          path.write_text(text)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B main
-          git add src/app/lib/seed.ts
-          if ! git diff --cached --quiet; then
-            git commit -m "Fix side extension project title [skip ci]"
-            git push origin main
-          fi
 
       - uses: oven-sh/setup-bun@v2
         with:
