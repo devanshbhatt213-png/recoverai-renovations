@@ -121,7 +121,7 @@ export function createSeedData(): AppData {
       phone: '(416) 555-0101',
       address: '3 Abbeywood Trail, Toronto, ON M3B 2P1',
       projectType: 'Extension',
-      projectTitle: 'Side return extension & utility',
+      projectTitle: 'Side extension Side return extension & utility laundry',
       budget: 38900,
       stage: 'New enquiry',
       source: 'Walk-in',
