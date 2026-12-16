@@ -15,21 +15,15 @@ A working prototype for Canadian renovation contractors who lose warm leads afte
 
 React 19, Vite, TypeScript, Tailwind CSS v4, Three.js, React Three Fiber, Motion, Lucide, Fontsource. Currency and dates use the `en-CA` locale and CAD.
 
-## Run locally
+## Build checks
 
 ```bash
 bun install
-bun run dev
-```
-
-Open the URL Vite prints, usually http://localhost:5173.
-
-```bash
 bun run typecheck
 bun run build
 ```
 
-The production build writes to `docs/`. `scripts/postbuild.mjs` adds `docs/.nojekyll`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site and deploys `docs/` to Pages on every push to `main`.
+The production build writes to `docs/`. `scripts/postbuild.mjs` adds `docs/.nojekyll`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site and deploys `docs/` to GitHub Pages on every push to `main`.
 
 ## Routes
 
