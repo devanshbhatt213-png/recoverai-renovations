@@ -5,7 +5,7 @@ import { Reveal } from './motion'
 const CADENCE = [
   { day: 'Day 2', title: 'Check in', copy: 'A light note while the visit is still fresh.' },
   { day: 'Day 5', title: 'Add something useful', copy: 'A drawing, a finish option, a clearer timeline.' },
-  { day: 'Day 12', title: 'Ask for a clear answer', copy: 'A yes or a no. Both free up your diary.' },
+  { day: 'Day 12', title: 'Ask for a clear answer', copy: 'A yes or a no. Both free up your schedule.' },
 ]
 
 export function LeakSection() {
@@ -51,7 +51,7 @@ export function LeakSection() {
             <div className="leak-board-head">
               <div>
                 <span className="leak-board-label">Reply likelihood · Q-1048</span>
-                <strong>£42,500 kitchen &amp; extension</strong>
+                <strong>$42,500 kitchen &amp; extension</strong>
               </div>
               <span className="leak-board-tag">21-day view</span>
             </div>

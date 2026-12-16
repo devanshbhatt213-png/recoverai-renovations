@@ -114,7 +114,7 @@ export function Workspace() {
           <span className="ws-account-mark">OR</span>
           <div>
             <strong>Oakline Renovations</strong>
-            <span>Bristol · Demo workspace</span>
+            <span>Toronto · Demo workspace</span>
           </div>
         </div>
 

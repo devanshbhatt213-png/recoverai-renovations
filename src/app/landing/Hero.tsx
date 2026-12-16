@@ -102,7 +102,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="signal-dot" aria-hidden="true" />
-            Quote recovery for renovation contractors
+            Quote recovery for Canadian renovation contractors
           </motion.p>
 
           <h1 className="hero-title" id="hero-title" aria-label="Every Quote Deserves a Second Chance.">
@@ -209,7 +209,7 @@ export function Hero() {
                 <span className="float-quote-ref">Q-1048</span>
               </div>
               <div className="float-quote-main">
-                <strong>£42,500</strong>
+                <strong>$42,500</strong>
                 <span className="status-chip status-chip-blue">
                   <i />
                   Follow-up due

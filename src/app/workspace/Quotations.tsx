@@ -12,7 +12,7 @@ import {
   TextInput,
   useToast,
 } from '../components/ui'
-import { addDaysISO, formatShortDate, gbp, todayISO } from '../lib/format'
+import { addDaysISO, cad, formatShortDate, todayISO } from '../lib/format'
 import { useStore } from '../lib/store'
 import { QUOTE_STATUSES, type Quote, type QuoteInput, type QuoteStatus } from '../lib/types'
 
@@ -136,7 +136,7 @@ export function Quotations() {
               <i className={`pipe-dot ${row.className}`} />
               {row.status}
             </span>
-            <strong>{gbp(row.total)}</strong>
+            <strong>{cad(row.total)}</strong>
             <small>
               {row.count} {row.count === 1 ? 'quote' : 'quotes'}
             </small>
@@ -222,7 +222,7 @@ export function Quotations() {
                     <small>{quote.title}</small>
                   </span>
                   <span className="quote-cell quote-cell-customer">{customerName(quote.customerId)}</span>
-                  <span className="quote-cell quote-cell-amount">{gbp(quote.amount)}</span>
+                  <span className="quote-cell quote-cell-amount">{cad(quote.amount)}</span>
                   <span className="quote-cell quote-cell-status">
                     <QuoteBadge status={quote.status} />
                   </span>
@@ -362,7 +362,7 @@ function QuoteDrawer({
       Draft: `${quote.reference} moved back to draft.`,
       Pending: `${quote.reference} moved back to pending.`,
       'Followed up': `Follow-up logged on ${quote.reference}.`,
-      Accepted: `${quote.reference} accepted. ${gbp(quote.amount)} added to won work.`,
+      Accepted: `${quote.reference} accepted. ${cad(quote.amount)} added to won work.`,
       Declined: `${quote.reference} marked declined.`,
     }
     toast(messages[status])
@@ -449,7 +449,7 @@ function QuoteDrawer({
               </div>
               <div className="quote-view-amount">
                 <span>Quotation value</span>
-                <strong>{gbp(quote.amount)}</strong>
+                <strong>{cad(quote.amount)}</strong>
                 <QuoteBadge status={quote.status} />
               </div>
             </div>
@@ -565,7 +565,7 @@ function QuoteDrawer({
             </Field>
             <Field label="Quotation value" htmlFor="quote-amount" error={errors.amount}>
               <div className="money-field">
-                <span aria-hidden="true">£</span>
+                <span aria-hidden="true">$</span>
                 <TextInput
                   id="quote-amount"
                   inputMode="numeric"

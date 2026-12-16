@@ -47,7 +47,7 @@ export function SiteFooter() {
       <div className="container site-footer-top">
         <div className="footer-brand">
           <Logo />
-          <p>Quote recovery for renovation contractors. Built for the people who actually swing the hammers.</p>
+          <p>Quote recovery for Canadian renovation contractors. Built in Toronto for the people who actually swing the hammers.</p>
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">
           <div>

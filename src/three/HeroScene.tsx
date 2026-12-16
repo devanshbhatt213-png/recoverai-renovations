@@ -311,15 +311,15 @@ function makeQuoteTexture(): THREE.CanvasTexture {
   ctx.fillText('extension', 300, 184)
   ctx.fillStyle = '#5C616A'
   ctx.font = '500 15px "Instrument Sans", sans-serif'
-  ctx.fillText('18 Raleigh Road, Bristol', 42, 186)
+  ctx.fillText('18 Raleigh Avenue, Toronto', 42, 186)
   ctx.fillText('Sent 10 Dec · Valid to 24 Dec', 300, 212)
 
   ctx.fillStyle = '#14171C'
   ctx.font = '700 60px Archivo, sans-serif'
-  ctx.fillText('£42,500', 42, 306)
+  ctx.fillText('$42,500', 42, 306)
   ctx.fillStyle = '#5C616A'
   ctx.font = '500 15px "Instrument Sans", sans-serif'
-  ctx.fillText('TOTAL INCLUDING VAT', 44, 332)
+  ctx.fillText('TOTAL INCLUDING HST', 44, 332)
 
   ctx.strokeStyle = 'rgba(20, 23, 28, 0.16)'
   ctx.lineWidth = 2
@@ -329,9 +329,9 @@ function makeQuoteTexture(): THREE.CanvasTexture {
   ctx.stroke()
 
   const rows = [
-    ['Structure & glazing', '£14,200'],
-    ['Kitchen supply & fit', '£18,600'],
-    ['Finishes & making good', '£9,700'],
+    ['Structure & glazing', '$14,200'],
+    ['Kitchen supply & install', '$18,600'],
+    ['Finishes & drywall repair', '$9,700'],
   ]
   rows.forEach(([label, value], index) => {
     const y = 398 + index * 44

@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
+import { cad } from '../lib/format'
 import { Magnetic, Reveal } from './motion'
 
 const PLANS = [
@@ -10,8 +11,8 @@ const PLANS = [
     forWho: 'For a one-van outfit',
     name: 'Contractor',
     description: 'Everything you need to stop losing quotes in your phone notes.',
-    monthly: 39,
-    yearly: 31,
+    monthly: 49,
+    yearly: 39,
     features: [
       '1 user',
       '150 open enquiries',
@@ -28,9 +29,9 @@ const PLANS = [
     id: 'studio',
     forWho: 'For a small team',
     name: 'Studio',
-    description: 'One shared pipeline for the office, the site manager and the person who runs the diary.',
-    monthly: 89,
-    yearly: 71,
+    description: 'One shared pipeline for the office, the site manager and the person who runs the schedule.',
+    monthly: 109,
+    yearly: 87,
     features: [
       'Up to 6 users',
       'Unlimited enquiries and quotes',
@@ -92,12 +93,12 @@ export function Pricing() {
                 </div>
                 <p className="plan-desc">{plan.description}</p>
                 <div className="plan-price">
-                  <span className="plan-currency">£</span>
+                  <span className="plan-currency">$</span>
                   <strong>{price}</strong>
                   <span className="plan-per">per month</span>
                 </div>
                 <p className="plan-billing">
-                  {yearly ? `Billed yearly at £${price * 12}. Two months on us.` : 'Billed monthly. Cancel any time.'}
+                  {yearly ? `Billed yearly at ${cad(price * 12)}. Two months on us.` : 'Billed monthly. Cancel any time.'}
                 </p>
 
                 <ul className="plan-features">
@@ -121,8 +122,8 @@ export function Pricing() {
         </div>
 
         <div className="pricing-note">
-          <span>Prices exclude VAT.</span>
-          <span>Built for UK renovation contractors. Quotes, reminders and templates all speak in pounds and plain English.</span>
+          <span>Prices in Canadian dollars. Tax extra.</span>
+          <span>Built for Canadian renovation contractors. Quotes, reminders and templates all use Canadian dollars and plain English.</span>
         </div>
       </div>
     </section>

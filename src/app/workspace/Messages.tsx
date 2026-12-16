@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import { Field, SelectInput, useToast } from '../components/ui'
-import { firstName, formatShortDate, gbp } from '../lib/format'
+import { cad, firstName, formatShortDate } from '../lib/format'
 import { useStore } from '../lib/store'
 import { TEMPLATES, fillTemplate, findTemplate, type TemplateContext, type TemplateId } from '../lib/templates'
 
@@ -62,7 +62,7 @@ export function Messages() {
       firstName: customer ? firstName(customer.name) : 'there',
       project: (quote?.title || customer?.projectTitle || 'renovation').toLowerCase(),
       reference: quote?.reference ?? 'your quotation',
-      amount: quote ? gbp(quote.amount) : 'the agreed scope',
+      amount: quote ? cad(quote.amount) : 'the agreed scope',
       validUntil: quote?.validUntil ? formatShortDate(quote.validUntil) : 'the date on your quote',
       sender: 'Daniel',
       company: 'Oakline Renovations',
@@ -209,7 +209,7 @@ export function Messages() {
                 <option value="">No quotation attached</option>
                 {customerQuotes.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.reference} · {gbp(item.amount)} · {item.status}
+                    {item.reference} · {cad(item.amount)} · {item.status}
                   </option>
                 ))}
               </SelectInput>

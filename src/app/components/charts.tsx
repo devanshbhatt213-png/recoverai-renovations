@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { compactGbp, gbp } from '../lib/format'
+import { cad, compactCad } from '../lib/format'
 import type { Quote } from '../lib/types'
 import { usePrefersReducedMotion } from './ui'
 
@@ -130,7 +130,7 @@ export function RevenueChart({ quotes }: { quotes: Quote[] }) {
       const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
       points.push({
         key,
-        label: new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(date),
+        label: new Intl.DateTimeFormat('en-CA', { month: 'short' }).format(date),
         quoted: 0,
         accepted: 0,
       })
@@ -180,7 +180,7 @@ export function RevenueChart({ quotes }: { quotes: Quote[] }) {
           <g key={tick.value}>
             <line x1={pad.left} x2={width - pad.right} y1={tick.y} y2={tick.y} stroke="rgba(242,238,228,0.08)" strokeDasharray="2 5" />
             <text x={pad.left - 10} y={tick.y + 4} textAnchor="end" className="chart-axis-label">
-              {compactGbp(tick.value)}
+              {compactCad(tick.value)}
             </text>
           </g>
         ))}
@@ -196,7 +196,7 @@ export function RevenueChart({ quotes }: { quotes: Quote[] }) {
               key={month.key}
               tabIndex={0}
               role="button"
-              aria-label={`${month.label}: quoted ${gbp(month.quoted)}, accepted ${gbp(month.accepted)}`}
+              aria-label={`${month.label}: quoted ${cad(month.quoted)}, accepted ${cad(month.accepted)}`}
               onMouseEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
               onBlur={() => setActive(null)}
@@ -257,11 +257,11 @@ export function RevenueChart({ quotes }: { quotes: Quote[] }) {
                   </text>
                   <circle cx={boxX + 16} cy={boxY + 36} r="3" fill="rgba(242,238,228,0.4)" />
                   <text x={boxX + 26} y={boxY + 40} className="chart-tip-row">
-                    Quoted {gbp(activePoint.quoted)}
+                    Quoted {cad(activePoint.quoted)}
                   </text>
                   <circle cx={boxX + 16} cy={boxY + 52} r="3" fill="#4D8BFF" />
                   <text x={boxX + 26} y={boxY + 56} className="chart-tip-row">
-                    Accepted {gbp(activePoint.accepted)}
+                    Accepted {cad(activePoint.accepted)}
                   </text>
                 </g>
               )
@@ -290,8 +290,8 @@ export function RevenueChart({ quotes }: { quotes: Quote[] }) {
           {months.map((month) => (
             <tr key={month.key}>
               <td>{month.label}</td>
-              <td>{gbp(month.quoted)}</td>
-              <td>{gbp(month.accepted)}</td>
+              <td>{cad(month.quoted)}</td>
+              <td>{cad(month.accepted)}</td>
             </tr>
           ))}
         </tbody>

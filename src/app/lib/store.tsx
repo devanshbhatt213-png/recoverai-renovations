@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { gbp, todayISO, uid } from './format'
+import { cad, todayISO, uid } from './format'
 import { createSeedData } from './seed'
 import type {
   ActivityKind,
@@ -80,7 +80,7 @@ function nextStage(current: CustomerStage, quote: Quote, siblings: Quote[]): Cus
 function statusMessage(status: QuoteStatus, quote: Quote, customerName: string): { kind: ActivityKind; text: string } {
   switch (status) {
     case 'Accepted':
-      return { kind: 'won', text: `${quote.reference} accepted by ${customerName}. ${gbp(quote.amount)} added to won work.` }
+      return { kind: 'won', text: `${quote.reference} accepted by ${customerName}. ${cad(quote.amount)} added to won work.` }
     case 'Declined':
       return { kind: 'quote', text: `${quote.reference} declined by ${customerName}.` }
     case 'Followed up':
@@ -179,8 +179,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           quote.status === 'Draft'
             ? `Draft ${quote.reference} created for ${name}.`
             : quote.status === 'Accepted'
-              ? `${quote.reference} recorded as accepted by ${name}. ${gbp(quote.amount)} added to won work.`
-              : `${quote.reference} logged for ${name} at ${gbp(quote.amount)} (${quote.status.toLowerCase()}).`
+              ? `${quote.reference} recorded as accepted by ${name}. ${cad(quote.amount)} added to won work.`
+              : `${quote.reference} logged for ${name} at ${cad(quote.amount)} (${quote.status.toLowerCase()}).`
         next = addActivity(next, quote.status === 'Accepted' ? 'won' : 'quote', text, quote.customerId)
         return next
       })

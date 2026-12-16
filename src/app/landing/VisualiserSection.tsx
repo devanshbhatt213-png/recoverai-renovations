@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 
 import { CountUp } from '../components/charts'
 import { usePrefersReducedMotion } from '../components/ui'
-import { gbp } from '../lib/format'
+import { cad } from '../lib/format'
 import { Reveal } from './motion'
 
 const VisualiserScene = lazy(() => import('../../three/VisualiserScene'))
@@ -12,14 +12,14 @@ const VisualiserScene = lazy(() => import('../../three/VisualiserScene'))
 const SCOPE = [
   { label: 'Rear extension', meta: '2.3 × 2.6 m · shell and roof', at: 14 },
   { label: 'Glazed kitchen wall', meta: '3.0 m aluminium slider', at: 30 },
-  { label: 'Upper storey', meta: 'Bedroom and shower room', at: 44 },
+  { label: 'Upper floor', meta: 'Bedroom and bathroom', at: 44 },
   { label: 'Pergola and plunge pool', meta: 'South-west garden', at: 72 },
 ]
 
 const STAGE_LABELS = [
   { at: 0, label: 'Existing layout' },
   { at: 35, label: 'Extension and glazing' },
-  { at: 62, label: 'Upper storey added' },
+  { at: 62, label: 'Upper floor added' },
   { at: 86, label: 'Garden and pool' },
 ]
 
@@ -74,7 +74,7 @@ export function VisualiserSection() {
                 Most quotes arrive as a PDF and a number. The customer has to imagine the extension, the glazing and the garden on their own.
               </p>
               <p>
-                Drag the timeline to turn a single-storey house into the proposal. The scope list and the quote value move with the model.
+                Drag the timeline to turn a one-storey house into the proposal. The scope list and the quote value move with the model.
               </p>
             </div>
           </Reveal>
@@ -108,13 +108,13 @@ export function VisualiserSection() {
           <div className="vis-card">
             <header className="vis-card-head">
               <div>
-                <span className="vis-eyebrow">Proposed works · 18 Raleigh Road</span>
+                <span className="vis-eyebrow">Proposed works · 18 Raleigh Avenue, Toronto</span>
                 <strong>{stage.label}</strong>
               </div>
               <div className="vis-value">
                 <span>Scope value</span>
                 <strong>
-                  <CountUp value={value} format={gbp} />
+                  <CountUp value={value} format={cad} />
                 </strong>
               </div>
             </header>
@@ -157,7 +157,7 @@ export function VisualiserSection() {
                   value={progress}
                   onChange={(event) => setProgress(Number(event.target.value))}
                   aria-label="Renovation timeline: drag from existing layout to proposed works"
-                  aria-valuetext={`${progress}% proposed. ${stage.label}. Scope value ${gbp(value)}.`}
+                  aria-valuetext={`${progress}% proposed. ${stage.label}. Scope value ${cad(value)}.`}
                   style={{ '--progress': `${progress}%` } as CSSProperties}
                 />
                 <div className="vis-ticks" aria-hidden="true">
@@ -178,8 +178,8 @@ export function VisualiserSection() {
             </div>
 
             <footer className="vis-card-foot">
-              <span>Extension · 32 sqm</span>
-              <span>Programme · 10 weeks</span>
+              <span>Extension · 345 sq ft</span>
+              <span>Schedule · 10 weeks</span>
               <span>Quote Q-1048</span>
             </footer>
           </div>

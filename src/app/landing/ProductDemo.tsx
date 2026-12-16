@@ -15,7 +15,7 @@ import { Link } from 'react-router'
 
 import { CountUp } from '../components/charts'
 import { StageBadge, QuoteBadge, useToast } from '../components/ui'
-import { addDaysISO, firstName, formatShortDate, gbp, initials } from '../lib/format'
+import { addDaysISO, cad, firstName, formatShortDate, initials } from '../lib/format'
 import { fillTemplate, findTemplate, type TemplateContext, type TemplateId } from '../lib/templates'
 import type { ActivityKind, Customer, CustomerStage, FollowUp, Quote, QuoteStatus } from '../lib/types'
 import { Reveal } from './motion'
@@ -40,8 +40,8 @@ const DEMO_CUSTOMERS: Customer[] = [
     id: 'd1',
     name: 'Emma Whitfield',
     email: 'emma.whitfield@example.com',
-    phone: '07700 900142',
-    address: '18 Raleigh Road, Bristol BS6 6AD',
+    phone: '(416) 555-0142',
+    address: '18 Raleigh Avenue, Toronto, ON M6G 1A1',
     projectType: 'Kitchen',
     projectTitle: 'Kitchen & rear extension',
     budget: 42500,
@@ -55,8 +55,8 @@ const DEMO_CUSTOMERS: Customer[] = [
     id: 'd2',
     name: 'Priya Shah',
     email: 'priya.shah@example.com',
-    phone: '07700 900318',
-    address: '7 Ashley Down Road, Bristol BS7 9JN',
+    phone: '(416) 555-0318',
+    address: '7 Ashdale Avenue, Toronto, ON M4L 2Y7',
     projectType: 'Bathroom',
     projectTitle: 'Family bathroom & en-suite',
     budget: 14800,
@@ -69,8 +69,8 @@ const DEMO_CUSTOMERS: Customer[] = [
     id: 'd3',
     name: 'Aisha & Omar Rahman',
     email: 'aisha.rahman@example.com',
-    phone: '07700 900955',
-    address: '63 Coldharbour Road, Bristol BS6 7NA',
+    phone: '(416) 555-0955',
+    address: '63 Coldstream Avenue, Toronto, ON M5N 1X7',
     projectType: 'Kitchen',
     projectTitle: 'Open-plan kitchen diner',
     budget: 47500,
@@ -83,24 +83,24 @@ const DEMO_CUSTOMERS: Customer[] = [
     id: 'd4',
     name: 'Hannah Cole',
     email: 'hannah.cole@example.com',
-    phone: '07700 900773',
-    address: '29 Westbury Road, Bristol BS9 3AU',
+    phone: '(416) 555-0773',
+    address: '29 Westbury Crescent, Toronto, ON M5P 1N5',
     projectType: 'Full renovation',
     projectTitle: 'Ground floor renovation',
     budget: 56900,
     stage: 'Follow-up',
     source: 'Referral',
-    notes: 'Full strip-out, new kitchen, cloakroom and flooring. Waiting on her builder friend to review the steel beam calculation.',
+    notes: 'Full strip-out, new kitchen, powder room and flooring. Waiting on her builder friend to review the steel beam calculation.',
     createdAt: '',
   },
   {
     id: 'd5',
     name: 'Grace Turner',
     email: 'grace.turner@example.com',
-    phone: '07700 900606',
-    address: '6 Oakland Road, Bristol BS6 6NA',
+    phone: '(416) 555-0606',
+    address: '6 Oakland Avenue, Toronto, ON M4V 1A1',
     projectType: 'Other',
-    projectTitle: 'Boot room & side door',
+    projectTitle: 'Mudroom & side door',
     budget: 27800,
     stage: 'Won',
     source: 'Google',
@@ -111,8 +111,8 @@ const DEMO_CUSTOMERS: Customer[] = [
     id: 'd6',
     name: 'Tom Barker',
     email: 'tom.barker@example.com',
-    phone: '07700 900527',
-    address: '42 Kellaway Avenue, Bristol BS6 7YH',
+    phone: '(416) 555-0527',
+    address: '42 Kelway Boulevard, Toronto, ON M9A 2G2',
     projectType: 'Loft',
     projectTitle: 'Loft conversion with dormer',
     budget: 31200,
@@ -129,7 +129,7 @@ const DEMO_QUOTES: Quote[] = [
     reference: 'Q-1048',
     customerId: 'd1',
     title: 'Kitchen & rear extension',
-    scope: 'Strip-out, steel frame, 3.5m sliding door, kitchen supply and fit, flooring, plastering and making good.',
+    scope: 'Strip-out, steel frame, 3.5m sliding door, kitchen supply and install, flooring, drywall repair and paint.',
     amount: 42500,
     status: 'Pending',
     sentDate: addDaysISO(-6),
@@ -153,7 +153,7 @@ const DEMO_QUOTES: Quote[] = [
     reference: 'Q-1043',
     customerId: 'd2',
     title: 'Family bathroom & en-suite',
-    scope: 'Two bathrooms. Strip-out, first-fix plumbing and electrics, tanking, tiling, sanitaryware and fit.',
+    scope: 'Two bathrooms. Strip-out, rough-in plumbing and electrical, waterproofing, tiling, fixtures and install.',
     amount: 14800,
     status: 'Followed up',
     sentDate: addDaysISO(-8),
@@ -166,7 +166,7 @@ const DEMO_QUOTES: Quote[] = [
     reference: 'Q-1032',
     customerId: 'd4',
     title: 'Ground floor renovation',
-    scope: 'Full strip-out, steel beam over rear opening, new kitchen and cloakroom, engineered flooring throughout.',
+    scope: 'Full strip-out, steel beam over rear opening, new kitchen and powder room, engineered flooring throughout.',
     amount: 56900,
     status: 'Followed up',
     sentDate: addDaysISO(-11),
@@ -178,8 +178,8 @@ const DEMO_QUOTES: Quote[] = [
     id: 'dq5',
     reference: 'Q-1040',
     customerId: 'd5',
-    title: 'Boot room & side door',
-    scope: 'New side door, bespoke boot room joinery, stone floor, radiator and lighting.',
+    title: 'Mudroom & side door',
+    scope: 'New side door, custom mudroom millwork, stone floor, radiator and lighting.',
     amount: 27800,
     status: 'Accepted',
     sentDate: addDaysISO(-14),
@@ -212,7 +212,7 @@ const INITIAL_REMINDERS: DemoReminder[] = [
     title: 'Call Priya about the tile allowance',
     channel: 'Phone',
     due: 'Today',
-    note: 'Confirm the optional upgrade is £2,400 and can be added before tiling.',
+    note: 'Confirm the optional upgrade is $2,400 and can be added before tiling.',
     templateId: 'bathroom',
     completed: false,
     done: false,
@@ -243,9 +243,9 @@ const INITIAL_REMINDERS: DemoReminder[] = [
 ]
 
 const INITIAL_ACTIVITIES: DemoActivity[] = [
-  { id: 'da1', kind: 'won', text: 'Q-1040 accepted by Grace Turner. £27,800 added to won work.', time: '5 days ago' },
+  { id: 'da1', kind: 'won', text: 'Q-1040 accepted by Grace Turner. $27,800 added to won work.', time: '5 days ago' },
   { id: 'da2', kind: 'followup', text: 'Follow-up sent to Priya Shah on Q-1043.', time: 'Yesterday' },
-  { id: 'da3', kind: 'quote', text: 'Q-1047 sent to Aisha & Omar Rahman for £47,500.', time: '4 days ago' },
+  { id: 'da3', kind: 'quote', text: 'Q-1047 sent to Aisha & Omar Rahman for $47,500.', time: '4 days ago' },
   { id: 'da4', kind: 'customer', text: 'Tom Barker booked a loft survey for Thursday.', time: '3 days ago' },
 ]
 
@@ -325,8 +325,8 @@ export function ProductDemo() {
     if (!quote || quote.status !== 'Followed up') return
     const customer = customerById(quote.customerId)
     setStatuses((current) => ({ ...current, [quoteId]: 'Accepted' }))
-    addActivity('won', `${quote.reference} accepted by ${customer.name}. ${gbp(quote.amount)} added to won work.`)
-    toast(`${quote.reference} accepted. ${gbp(quote.amount)} added to recovered revenue.`)
+    addActivity('won', `${quote.reference} accepted by ${customer.name}. ${cad(quote.amount)} added to won work.`)
+    toast(`${quote.reference} accepted. ${cad(quote.amount)} added to recovered revenue.`)
   }
 
   const toggleReminder = (reminderId: string) => {
@@ -358,7 +358,7 @@ export function ProductDemo() {
       firstName: firstName(customer.name),
       project: customer.projectTitle.toLowerCase(),
       reference: quote?.reference ?? 'your quotation',
-      amount: quote ? gbp(quote.amount) : 'the agreed scope',
+      amount: quote ? cad(quote.amount) : 'the agreed scope',
       validUntil: quote?.validUntil ? formatShortDate(quote.validUntil) : 'the date on your quote',
       sender: 'Daniel',
       company: 'Oakline Renovations',
@@ -390,7 +390,7 @@ export function ProductDemo() {
   }
 
   const viewMeta: Record<DemoView, { title: string; sub: string }> = {
-    overview: { title: 'Good morning, Daniel', sub: 'Oakline Renovations · Bristol' },
+    overview: { title: 'Good morning, Daniel', sub: 'Oakline Renovations · Toronto' },
     enquiries: { title: 'Customer records', sub: 'Project details, quote status and the next step.' },
     followups: { title: 'Follow-ups', sub: 'The reminders that keep quiet quotes moving.' },
   }
@@ -455,7 +455,7 @@ export function ProductDemo() {
                   <span className="demo-workspace-mark">OR</span>
                   <div>
                     <strong>Oakline Renovations</strong>
-                    <span>Bristol · 1 user</span>
+                    <span>Toronto · 1 user</span>
                   </div>
                 </div>
                 <nav className="demo-nav" aria-label="Demo workspace views">
@@ -511,14 +511,14 @@ export function ProductDemo() {
                           <div>
                             <span>Potential revenue</span>
                             <strong>
-                              <CountUp value={metrics.openValue} format={gbp} />
+                              <CountUp value={metrics.openValue} format={cad} />
                             </strong>
                             <small>{metrics.openCount} live quotes</small>
                           </div>
                           <div>
                             <span>Recovered this month</span>
                             <strong>
-                              <CountUp value={metrics.acceptedValue} format={gbp} />
+                              <CountUp value={metrics.acceptedValue} format={cad} />
                             </strong>
                             <small>{metrics.accepted.length} accepted</small>
                           </div>
@@ -527,7 +527,7 @@ export function ProductDemo() {
                             <strong>
                               <CountUp value={metrics.pending.length} />
                             </strong>
-                            <small>{gbp(metrics.pendingValue)} waiting</small>
+                            <small>{cad(metrics.pendingValue)} waiting</small>
                           </div>
                           <div>
                             <span>Follow-ups due</span>
@@ -557,7 +557,7 @@ export function ProductDemo() {
                                         {row.label}
                                       </span>
                                       <span>
-                                        {gbp(row.total)} <em>{row.list.length} {row.list.length === 1 ? 'quote' : 'quotes'}</em>
+                                        {cad(row.total)} <em>{row.list.length} {row.list.length === 1 ? 'quote' : 'quotes'}</em>
                                       </span>
                                     </div>
                                     <div className="demo-pipe-track">
@@ -573,7 +573,7 @@ export function ProductDemo() {
                               </div>
                               <footer className="demo-panel-foot">
                                 <span>Average accepted quote</span>
-                                <strong>{gbp(metrics.averageAccepted)}</strong>
+                                <strong>{cad(metrics.averageAccepted)}</strong>
                                 <span>across {metrics.accepted.length} won {metrics.accepted.length === 1 ? 'job' : 'jobs'}</span>
                               </footer>
                             </section>
@@ -597,7 +597,7 @@ export function ProductDemo() {
                                           <small>{quote.reference} · {quote.title}</small>
                                         </span>
                                       </button>
-                                      <span className="demo-quote-amount">{gbp(quote.amount)}</span>
+                                      <span className="demo-quote-amount">{cad(quote.amount)}</span>
                                       <QuoteBadge status={quote.status} />
                                       {quote.status === 'Pending' && (
                                         <button type="button" className="demo-row-btn" onClick={() => sendFollowUp(quote.id)}>
@@ -627,7 +627,7 @@ export function ProductDemo() {
                               </header>
                               <ul className="demo-follow-list">
                                 {reminders.filter((reminder) => isDueNow(reminder.due)).length === 0 && (
-                                  <li className="demo-inline-empty">Nothing due. The rest of the diary is yours.</li>
+                                  <li className="demo-inline-empty">Nothing due. The rest of the schedule is yours.</li>
                                 )}
                                 {reminders
                                   .filter((reminder) => isDueNow(reminder.due))
@@ -714,7 +714,7 @@ export function ProductDemo() {
                                     <small>{customer.projectTitle}</small>
                                   </span>
                                   <StageBadge stage={stage} />
-                                  <span className="demo-cust-budget">{gbp(customer.budget)}</span>
+                                  <span className="demo-cust-budget">{cad(customer.budget)}</span>
                                 </button>
                               )
                             })}
@@ -734,7 +734,7 @@ export function ProductDemo() {
                           <dl className="demo-detail-grid">
                             <div>
                               <dt>Budget</dt>
-                              <dd>{gbp(selectedCustomer.budget)}</dd>
+                              <dd>{cad(selectedCustomer.budget)}</dd>
                             </div>
                             <div>
                               <dt>Project type</dt>
@@ -766,7 +766,7 @@ export function ProductDemo() {
                               </div>
                               <div className="demo-linked-row">
                                 <span>Value</span>
-                                <strong>{gbp(selectedQuote.amount)}</strong>
+                                <strong>{cad(selectedQuote.amount)}</strong>
                               </div>
                               <div className="demo-linked-row">
                                 <span>Sent</span>

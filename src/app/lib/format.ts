@@ -1,18 +1,18 @@
-export function gbp(value: number): string {
-  return new Intl.NumberFormat('en-GB', {
+export function cad(value: number): string {
+  return new Intl.NumberFormat('en-CA', {
     style: 'currency',
-    currency: 'GBP',
+    currency: 'CAD',
     maximumFractionDigits: 0,
   }).format(Math.round(Number.isFinite(value) ? value : 0))
 }
 
-export function compactGbp(value: number): string {
+export function compactCad(value: number): string {
   if (Math.abs(value) >= 1000) {
     const thousands = value / 1000
     const digits = Math.abs(thousands) >= 100 ? 0 : 1
-    return `£${thousands.toFixed(digits).replace(/\.0$/, '')}k`
+    return `$${thousands.toFixed(digits).replace(/\.0$/, '')}k`
   }
-  return gbp(value)
+  return cad(value)
 }
 
 export function toISODate(date: Date): string {
@@ -47,16 +47,16 @@ export function daysFromToday(iso: string): number {
 
 export function formatShortDate(iso: string): string {
   if (!iso) return 'Not set'
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(parseISODate(iso))
+  return new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'short' }).format(parseISODate(iso))
 }
 
 export function formatLongDate(iso: string): string {
   if (!iso) return 'Not set'
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(parseISODate(iso))
+  return new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric' }).format(parseISODate(iso))
 }
 
 export function formatToday(): string {
-  return new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+  return new Intl.DateTimeFormat('en-CA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 }
 
 export function dueLabel(iso: string): string {
@@ -80,7 +80,7 @@ export function timeAgo(iso: string): string {
   const days = Math.round(hours / 24)
   if (days === 1) return 'Yesterday'
   if (days < 7) return `${days} days ago`
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(then)
+  return new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'short' }).format(then)
 }
 
 export function initials(name: string): string {

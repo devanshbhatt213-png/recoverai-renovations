@@ -12,7 +12,7 @@ import {
   TextInput,
   useToast,
 } from '../components/ui'
-import { formatShortDate, gbp, initials, isValidEmail } from '../lib/format'
+import { cad, formatShortDate, initials, isValidEmail } from '../lib/format'
 import { useStore } from '../lib/store'
 import {
   CUSTOMER_STAGES,
@@ -221,7 +221,7 @@ export function Customers() {
                   <span className="cust-cell cust-cell-stage">
                     <StageBadge stage={customer.stage} />
                   </span>
-                  <span className="cust-cell cust-cell-budget">{gbp(customer.budget)}</span>
+                  <span className="cust-cell cust-cell-budget">{cad(customer.budget)}</span>
                   <span className="cust-cell cust-cell-source">{customer.source}</span>
                   <span className="cust-cell cust-cell-arrow">
                     <ChevronRight size={17} />
@@ -393,7 +393,7 @@ function CustomerDrawer({
             <dl className="detail-grid">
               <div>
                 <dt>Budget</dt>
-                <dd>{customer.budget > 0 ? gbp(customer.budget) : 'Not set'}</dd>
+                <dd>{customer.budget > 0 ? cad(customer.budget) : 'Not set'}</dd>
               </div>
               <div>
                 <dt>Project type</dt>
@@ -444,7 +444,7 @@ function CustomerDrawer({
                         </span>
                       </div>
                       <div className="mini-quote-side">
-                        <strong>{gbp(quote.amount)}</strong>
+                        <strong>{cad(quote.amount)}</strong>
                         <QuoteBadge status={quote.status} />
                       </div>
                     </li>
@@ -488,13 +488,13 @@ function CustomerDrawer({
                 type="tel"
                 value={form.phone}
                 onChange={(event) => update('phone', event.target.value)}
-                placeholder="07700 900000"
+                placeholder="(416) 555-0000"
                 autoComplete="off"
               />
             </Field>
-            <Field label="Budget" htmlFor="customer-budget" error={errors.budget} hint="Whole pounds. Leave blank if the budget is not set." optional>
+            <Field label="Budget" htmlFor="customer-budget" error={errors.budget} hint="Whole dollars. Leave blank if the budget is not set." optional>
               <div className="money-field">
-                <span aria-hidden="true">£</span>
+                <span aria-hidden="true">$</span>
                 <TextInput
                   id="customer-budget"
                   inputMode="numeric"

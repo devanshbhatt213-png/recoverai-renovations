@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 
 import { CountUp, RevenueChart, Ring } from '../components/charts'
 import { EmptyState, QuoteBadge } from '../components/ui'
-import { dueLabel, formatShortDate, gbp, timeAgo, todayISO } from '../lib/format'
+import { cad, dueLabel, formatShortDate, timeAgo, todayISO } from '../lib/format'
 import { getMetrics, useStore } from '../lib/store'
 import type { ActivityKind } from '../lib/types'
 
@@ -102,7 +102,7 @@ export function Overview() {
           <strong className="metric-value">
             <CountUp value={metrics.pendingCount} />
           </strong>
-          <span className="metric-sub">{gbp(metrics.pendingValue)} waiting</span>
+          <span className="metric-sub">{cad(metrics.pendingValue)} waiting</span>
         </div>
         <div className="metric-cell">
           <span className="metric-label">Follow-ups due</span>
@@ -114,7 +114,7 @@ export function Overview() {
         <div className="metric-cell metric-cell-accent">
           <span className="metric-label">Potential revenue</span>
           <strong className="metric-value">
-            <CountUp value={metrics.potentialValue} format={gbp} />
+            <CountUp value={metrics.potentialValue} format={cad} />
           </strong>
           <span className="metric-sub">
             In {metrics.pendingCount + metrics.followedUpCount} live {metrics.pendingCount + metrics.followedUpCount === 1 ? 'quote' : 'quotes'}
@@ -226,7 +226,7 @@ export function Overview() {
                       {row.label}
                     </span>
                     <span>
-                      <strong>{gbp(total)}</strong>
+                      <strong>{cad(total)}</strong>
                       <em>{pipelineCounts[row.key]} {pipelineCounts[row.key] === 1 ? 'quote' : 'quotes'}</em>
                     </span>
                   </div>
@@ -282,7 +282,7 @@ export function Overview() {
                     </span>
                   </div>
                   <div className="ov-quote-side">
-                    <strong>{gbp(quote.amount)}</strong>
+                    <strong>{cad(quote.amount)}</strong>
                     <QuoteBadge status={quote.status} />
                   </div>
                 </li>

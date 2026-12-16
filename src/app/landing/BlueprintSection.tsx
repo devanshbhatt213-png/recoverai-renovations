@@ -16,7 +16,7 @@ const STEPS = [
     day: 'Day 0',
     title: 'Send the quotation',
     body: 'Log the figure, the scope and the valid-until date. The quote leaves your head and enters a pipeline you can trust.',
-    note: 'Q-1048 · £42,500 · Valid to 24 Dec',
+    note: 'Q-1048 · $42,500 · Valid to 24 Dec',
   },
   {
     no: '03',
