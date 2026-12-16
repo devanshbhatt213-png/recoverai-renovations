@@ -22,14 +22,14 @@ bun install
 bun run dev
 ```
 
-Open http://localhost:3000.
+Open the URL Vite prints, usually http://localhost:5173.
 
 ```bash
 bun run typecheck
 bun run build
 ```
 
-The production build writes to `docs/`, which is the GitHub Pages source. `scripts/postbuild.mjs` adds `docs/.nojekyll`.
+The production build writes to `docs/`. `scripts/postbuild.mjs` adds `docs/.nojekyll`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site and deploys `docs/` to Pages on every push to `main`.
 
 ## Routes
 
